@@ -5,7 +5,7 @@ import {ST} from './state.js';
 const DOSSIER='assets/audio/';
 const EFFETS=['click','back','refuse','pick-basket','pick-tray','basket-done','win-a','win-b','lose','timeout','tick','start-a','start-b',
   'zombie-1','zombie-2','zombie-3','zombie-4','zombie-5'];
-const VOLUME={zombie:.5,click:1.4,tick:1.6,timeout:1.5,back:1.2};   // réglages de niveau par son (1 par défaut)
+const VOLUME={zombie:.5,tick:1.3};   // réglages de niveau par son (1 par défaut)
 
 let AC=null;const buffers={};
 function contexte(){

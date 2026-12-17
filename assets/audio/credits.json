@@ -4,7 +4,7 @@
     "auteur": "Kenney (kenney.nl)",
     "licence": "CC0 1.0",
     "url": "https://kenney.nl/assets/interface-sounds",
-    "modifications": "Conversion en MP3 (mono) ; adoucissement (filtre passe-bas, volume ajusté) de la plupart des sons",
+    "modifications": "Conversion en MP3 (mono) ; choix des sons les plus graves du pack, adoucissement (filtre passe-bas) et volume ajusté",
     "fichiers": [
       "click",
       "back",
