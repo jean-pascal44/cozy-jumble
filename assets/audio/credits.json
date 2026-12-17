@@ -4,8 +4,22 @@
     "auteur": "Kenney (kenney.nl)",
     "licence": "CC0 1.0",
     "url": "https://kenney.nl/assets/interface-sounds",
-    "modifications": "Conversion en MP3 (mono) ; adoucissement (filtre passe-bas, volume réduit) de deux sons de prise d'objet",
-    "fichiers": ["click", "back", "refuse", "pick-basket", "pick-tray", "basket-done", "win-a", "win-b", "lose", "timeout", "tick", "start-a", "start-b"]
+    "modifications": "Conversion en MP3 (mono) ; adoucissement (filtre passe-bas, volume ajusté) de la plupart des sons",
+    "fichiers": [
+      "click",
+      "back",
+      "refuse",
+      "pick-basket",
+      "pick-tray",
+      "basket-done",
+      "win-a",
+      "win-b",
+      "lose",
+      "timeout",
+      "tick",
+      "start-a",
+      "start-b"
+    ]
   },
   {
     "titre": "Zombies Sound Pack (grognements du thème Zombies)",
@@ -13,14 +27,184 @@
     "licence": "CC0 1.0",
     "url": "https://opengameart.org/content/zombies-sound-pack",
     "modifications": "Sélection de 5 sons, passage en mono, fondu de sortie, conversion en MP3",
-    "fichiers": ["zombie-1", "zombie-2", "zombie-3", "zombie-4", "zombie-5"]
+    "fichiers": [
+      "zombie-1",
+      "zombie-2",
+      "zombie-3",
+      "zombie-4",
+      "zombie-5"
+    ]
   },
   {
-    "titre": "Funky Disco Beats to Boogie/Woogie to (musique du thème Disco)",
+    "titre": "Musiques d'ambiance (une par décor)",
+    "auteur": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "url": "https://incompetech.com/music/royalty-free/",
+    "modifications": "Extrait de 100 s maximum (début du morceau), fondu de sortie, mono, volume égalisé, MP3",
+    "pistes": [
+      {
+        "decor": "Chambre",
+        "titre": "Morning"
+      },
+      {
+        "decor": "Cuisine",
+        "titre": "Jazz Brunch"
+      },
+      {
+        "decor": "Zombies",
+        "titre": "Graveyard Shift"
+      },
+      {
+        "decor": "Arène",
+        "titre": "Cyborg Ninja"
+      },
+      {
+        "decor": "Années 90",
+        "titre": "Pixelland"
+      },
+      {
+        "decor": "Pop art",
+        "titre": "Zazie"
+      },
+      {
+        "decor": "Papyrus",
+        "titre": "Return of the Mummy"
+      },
+      {
+        "decor": "Buanderie",
+        "titre": "Rainbows"
+      },
+      {
+        "decor": "Bricolage",
+        "titre": "Getting it Done"
+      },
+      {
+        "decor": "Salon",
+        "titre": "Backbay Lounge"
+      },
+      {
+        "decor": "Plage",
+        "titre": "Funin and Sunin"
+      },
+      {
+        "decor": "Montagne",
+        "titre": "Comin Round the Mountain"
+      },
+      {
+        "decor": "Astronomie",
+        "titre": "Frozen Star"
+      },
+      {
+        "decor": "Espace",
+        "titre": "Moon Lounge Omicron Prime"
+      },
+      {
+        "decor": "Montgolfière",
+        "titre": "Airship Serenity"
+      },
+      {
+        "decor": "Rêves",
+        "titre": "Dreamer"
+      },
+      {
+        "decor": "Musique",
+        "titre": "Devonshire Waltz Allegretto"
+      },
+      {
+        "decor": "Animaux",
+        "titre": "Allada"
+      },
+      {
+        "decor": "Fraternité",
+        "titre": "Adding the Sun"
+      },
+      {
+        "decor": "Saloon",
+        "titre": "Maple Leaf Rag"
+      },
+      {
+        "decor": "Taverne gauloise",
+        "titre": "Fiddles McGinty"
+      },
+      {
+        "decor": "Thaïlande",
+        "titre": "Mystic Force"
+      },
+      {
+        "decor": "Les Indes",
+        "titre": "Jalandhar"
+      },
+      {
+        "decor": "Japon",
+        "titre": "Ishikari Lore"
+      },
+      {
+        "decor": "Les sciences",
+        "titre": "Thinking Music"
+      },
+      {
+        "decor": "Les caravelles",
+        "titre": "Captain Scurvy"
+      },
+      {
+        "decor": "Grèce antique",
+        "titre": "Greko (Sketch)"
+      },
+      {
+        "decor": "Metal rock",
+        "titre": "Metalmania"
+      },
+      {
+        "decor": "La flore",
+        "titre": "Ascending the Vale"
+      },
+      {
+        "decor": "La couture",
+        "titre": "Crinoline Dreams"
+      }
+    ],
+    "fichiers": [
+      "../music/bg",
+      "../music/cuisine",
+      "../music/super",
+      "../music/arene",
+      "../music/retro",
+      "../music/popart",
+      "../music/papyrus",
+      "../music/buanderie",
+      "../music/bricolage",
+      "../music/salon",
+      "../music/plage",
+      "../music/montagne",
+      "../music/astro",
+      "../music/lune",
+      "../music/montgolfiere",
+      "../music/reves",
+      "../music/musique",
+      "../music/savane",
+      "../music/fraternite",
+      "../music/saloon",
+      "../music/taverne",
+      "../music/thailande",
+      "../music/indes",
+      "../music/japon",
+      "../music/sciences",
+      "../music/caravelles",
+      "../music/grece",
+      "../music/metal",
+      "../music/flore",
+      "../music/couture"
+    ],
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "titre": "Funky Disco Beats to Boogie/Woogie to (musique du décor Disco)",
     "auteur": "Fupi (OpenGameArt)",
     "licence": "CC0 1.0",
     "url": "https://opengameart.org/content/funky-disco-beats-to-boogiewoogie-to",
-    "modifications": "Conversion en MP3 (compression)",
-    "fichiers": ["disco-loop"]
+    "modifications": "Mono, volume égalisé, MP3",
+    "fichiers": [
+      "../music/disco"
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 // Boucle de jeu : mise en page, dessin d'une image, gestion des clics/touches.
-import {musiqueDisco,play} from './audio.js';
+import {musique,play} from './audio.js';
 import {H,S,TRAY,W,calme} from './config.js';
 import {forcer,theme} from './data/themes.js';
 import {duree,isFree,newGame,pick,undo} from './engine.js';
@@ -34,7 +34,7 @@ function tic(now){
 export function frame(now){
   tic(now);
   decor(now);
-  musiqueDisco(!ST.accueil&&!document.hidden&&theme(ST.level).bg==='disco'&&ST.G.status==='play');
+  musique(!ST.accueil&&ST.G.status==='play'?theme(ST.level).bg:null);
   if(ST.accueil){dessinerAccueil(now);requestAnimationFrame(frame);return}
   if(spooky()){mist(now,.75,6,.16,.74);
     if(ST.G.status==='play'&&now>ST.nextAmbient){if(ST.nextAmbient&&!document.hidden&&now-ST.lastGrowl>3000)grogner(.4);ST.nextAmbient=now+7000+Math.random()*7000}}

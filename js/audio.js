@@ -1,11 +1,11 @@
 // Sons du jeu : échantillons libres de droits (voir assets/audio/credits.json et « À propos »).
-// Effets : Web Audio (décodés une fois, rejouables sans délai). Musique du thème Disco : élément <audio> en boucle.
+// Effets : Web Audio (décodés une fois, rejouables sans délai). Musique d'ambiance : élément <audio> en boucle.
 import {ST} from './state.js';
 
 const DOSSIER='assets/audio/';
 const EFFETS=['click','back','refuse','pick-basket','pick-tray','basket-done','win-a','win-b','lose','timeout','tick','start-a','start-b',
   'zombie-1','zombie-2','zombie-3','zombie-4','zombie-5'];
-const VOLUME={zombie:.5,tick:.6};   // réglages de niveau par son (1 par défaut)
+const VOLUME={zombie:.5,click:1.4,tick:1.6,timeout:1.5,back:1.2};   // réglages de niveau par son (1 par défaut)
 
 let AC=null;const buffers={};
 function contexte(){
@@ -35,14 +35,18 @@ export function play(nom,delai=0,vol=1){
   s.connect(g).connect(ac.destination);s.start(ac.currentTime+delai);
 }
 
-// ----- musique d'ambiance (Disco) -----
-let musique=null;
-export function musiqueDisco(actif){
-  if(actif&&ST.sound){
-    if(!musique){musique=new Audio(DOSSIER+'disco-loop.mp3');musique.loop=true;musique.volume=.55;musique.preload='auto'}
-    if(musique.paused)musique.play().catch(()=>{});
-  }else if(musique&&!musique.paused)musique.pause();
+// ----- musique d'ambiance : un morceau par décor (assets/music/<décor>.mp3, crédits dans « À propos ») -----
+const morceaux={};let courant=null,courantCle=null;
+// joue le morceau du décor `cle` (en boucle) ; `null` coupe la musique
+export function musique(cle){
+  if(!cle||!ST.sound||document.hidden){if(courant&&!courant.paused)courant.pause();return}
+  if(cle!==courantCle){
+    if(courant)courant.pause();
+    courantCle=cle;
+    courant=morceaux[cle]||(morceaux[cle]=Object.assign(new Audio('assets/music/'+cle+'.mp3'),{loop:true,volume:.5,preload:'auto'}));
+  }
+  if(courant.paused)courant.play().catch(()=>{});
 }
-// position de lecture de la musique en millisecondes (null si elle ne joue pas)
-export const positionMusique=()=>musique&&!musique.paused?musique.currentTime*1000:null;
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&musique)musique.pause()});
+// position de lecture en millisecondes pour caler les éclats du thème Disco (null si la musique du Disco ne joue pas)
+export const positionMusique=()=>courantCle==='disco'&&courant&&!courant.paused?courant.currentTime*1000:null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&courant)courant.pause()});

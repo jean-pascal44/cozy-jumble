@@ -1,5 +1,5 @@
 {
- "version": "25f69ac30e",
+ "version": "d369a49c49",
  "fichiers": [
   "./",
   "index.html",
@@ -553,7 +553,6 @@
   "assets/audio/basket-done.mp3",
   "assets/audio/click.mp3",
   "assets/audio/credits.json",
-  "assets/audio/disco-loop.mp3",
   "assets/audio/lose.mp3",
   "assets/audio/pick-basket.mp3",
   "assets/audio/pick-tray.mp3",

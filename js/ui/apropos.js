@@ -1,4 +1,4 @@
-// Fenêtre « À propos » : auteur, version et crédits des sons / musique libres de droits (assets/audio/credits.json).
+// Fenêtre « À propos » : auteur, version et crédits des sons / musiques libres de droits (assets/audio/credits.json).
 import {DATE,FONTE,VERSION} from '../config.js';
 import {box,inside,pilule} from '../render/common.js';
 import {ST,X} from '../state.js';
@@ -13,7 +13,13 @@ async function chargerCredits(){
 }
 // découpe un texte en lignes qui tiennent dans `w` pixels
 function decouper(s,taille,w){
-  X.font=FONTE(taille);const mots=s.split(' '),res=[];let cur='';
+  X.font=FONTE(taille);const res=[];let cur='';
+  // un mot plus long que la ligne (une adresse web) est coupé en morceaux qui tiennent
+  const mots=s.split(' ').flatMap(m=>{
+    const morceaux=[];
+    while(X.measureText(m).width>w){let n=m.length-1;while(n>1&&X.measureText(m.slice(0,n)).width>w)n--;morceaux.push(m.slice(0,n));m=m.slice(n)}
+    return [...morceaux,m];
+  });
   for(const m of mots){const t=cur?cur+' '+m:m;if(cur&&X.measureText(t).width>w){res.push(cur);cur=m}else cur=t}
   if(cur)res.push(cur);return res;
 }
@@ -26,6 +32,8 @@ function mettreEnPage(w){
     ajouter(c.auteur+' · '+c.licence,13,'#8a6a52',2);
     if(c.modifications&&c.modifications!=='Aucune')ajouter('Modifications : '+c.modifications,12,'#8a6a52',1);
     ajouter(c.url.replace(/^https?:\/\//,''),12,'#4a7fb5',1);
+    if(c.licenceUrl)ajouter(c.licenceUrl.replace(/^https?:\/\//,''),12,'#4a7fb5',1);
+    for(const t of c.pistes||[])ajouter(t.decor+' : « '+t.titre+' »',12,'#5b3a24',1);
   }
   ajouter('Police Fredoka (SIL Open Font License 1.1)',13,'#5b3a24',16);
   ajouter('Version '+VERSION+' · '+DATE,13,'#8a6a52',12);

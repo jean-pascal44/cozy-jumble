@@ -17,6 +17,8 @@ Aucun outil de build : le jeu est servi tel quel (modules ES natifs).
 | `js/render/` | dessin : décor, ambiances zombie et disco, primitives |
 | `js/ui/` | écrans : accueil, « À propos », confirmation, fin de niveau, menu thèmes |
 | `js/game.js` | mise en page, boucle de dessin, gestion des touches |
-| `js/audio.js` | effets (Web Audio) et musique du thème Disco |
+| `js/audio.js` | effets (Web Audio) et musique d'ambiance (un morceau `assets/music/<décor>.mp3` par thème) |
 | `js/archive/` | code en attente (carnage, Backrooms) — non chargé |
-| `assets/audio/credits.json` | crédits affichés dans « À propos » : à tenir à jour à chaque son ajouté |
+| `assets/audio/credits.json` | crédits (sons et musiques) affichés dans « À propos » : à tenir à jour à chaque son ajouté |
+
+La musique (`assets/music/`) n'est pas mise en cache hors-ligne (fichiers lourds) ; les effets (`assets/audio/`) le sont.

@@ -6,7 +6,7 @@
 
 <p align="center"><em>Un jeu de rangement surprenant, à jouer du bout du doigt.</em></p>
 
-<p align="center"><strong>Tout public à partir de 13 ans</strong></p>
+<p align="center"><strong>A partir de 13 ans</strong></p>
 
 ---
 
@@ -33,7 +33,7 @@ Les niveaux deviennent progressivement plus fournis (de 18 à 72 objets).
 
 ## Installer le jeu
 
-Cozy Jumble est une appli web : ouvrez-la dans le navigateur de votre téléphone ou de votre ordinateur, puis choisissez « Ajouter à l'écran d'accueil » (ou « Installer »). Après la première ouverture, le jeu fonctionne **sans connexion**.
+Cozy Jumble est une appli web : ouvrez-la dans le navigateur de votre téléphone ou de votre ordinateur, puis choisissez « Ajouter à l'écran d'accueil » (ou « Installer »). Après la première ouverture, le jeu fonctionne **sans connexion** (seule la musique d'ambiance, qui change à chaque décor, demande d'être connecté).
 
 ## À venir : le mode « Carnage »
 
@@ -41,6 +41,6 @@ Une version ultérieure ajoutera un mode **Carnage**, beaucoup plus sombre et sa
 
 ## Crédits
 
-Un jeu conçu par **hypo59**. Les visuels ont été générés par une IA (Gemini). Les sons et la musique sont libres de droits ; leurs auteurs sont cités dans la fenêtre « À propos » du jeu.
+Un jeu conçu par **hypo59**. Les visuels ont été générés par une IA (Gemini). Les sons et les musiques sont libres de droits ; leurs auteurs sont cités dans la fenêtre « À propos » du jeu.
 
 Le code du jeu est libre : vous pouvez le copier, le forker et le modifier tel quel, sans aucune obligation (voir [LICENSE](LICENSE)). Si l'envie vous prend de citer hypo59, ce sera avec plaisir, mais ce n'est jamais exigé.
