@@ -4,7 +4,7 @@
     "auteur": "Kenney (kenney.nl)",
     "licence": "CC0 1.0",
     "url": "https://kenney.nl/assets/interface-sounds",
-    "modifications": "Conversion en MP3 (mono)",
+    "modifications": "Conversion en MP3 (mono) ; adoucissement (filtre passe-bas, volume réduit) de deux sons de prise d'objet",
     "fichiers": ["click", "back", "refuse", "pick-basket", "pick-tray", "basket-done", "win-a", "win-b", "lose", "timeout", "tick", "start-a", "start-b"]
   },
   {

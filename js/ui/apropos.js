@@ -20,8 +20,7 @@ function decouper(s,taille,w){
 function mettreEnPage(w){
   lignes=[];let y=0;
   const ajouter=(s,taille,couleur,avant=0)=>{y+=avant;for(const l of decouper(s,taille,w)){lignes.push({s:l,taille,couleur,y:y+taille/2});y+=taille*1.3}};
-  ajouter('Tous les visuels sont générés par une IA : Gemini.',15,'#5b3a24');
-  ajouter('Sons et musique libres de droits',17,'#f2785c',16);
+  ajouter('Sons et musique libres de droits',17,'#f2785c');
   for(const c of credits||[]){
     ajouter(c.titre,14,'#5b3a24',10);
     ajouter(c.auteur+' · '+c.licence,13,'#8a6a52',2);
@@ -42,8 +41,7 @@ export function dessinerApropos(){
   box(bx,by,bw,bh,24,'#fff6e2','#a9713f');
   const centre=(s,dy,tl,c)=>{X.font=FONTE(tl);X.textAlign='center';X.textBaseline='middle';X.fillStyle=c;X.fillText(s,VW/2,by+dy,bw-28)};
   centre('Cozy Jumble',36,28,'#f2785c');
-  centre('Un jeu conçu par HYPO59',72,17,'#5b3a24');
-  zone={x:bx+16,y:by+94,w:bw-32,h:bh-94-64};
+  zone={x:bx+16,y:by+66,w:bw-32,h:bh-66-118};
   if(largeurMiseEnPage!==zone.w)mettreEnPage(zone.w);
   defiler(0);
   X.save();X.beginPath();X.rect(zone.x,zone.y,zone.w,zone.h);X.clip();
@@ -54,6 +52,8 @@ export function dessinerApropos(){
     const k=zone.h/hauteurContenu,bhh=Math.max(24,zone.h*k),ty=zone.y+(zone.h-bhh)*(defil/(hauteurContenu-zone.h));
     box(bx+bw-9,ty,4,bhh,2,'rgba(138,85,48,.5)');
   }
+  centre('Visuels générés par IA (Gemini)',bh-90,14,'#8a6a52');
+  centre('Un jeu conçu par hypo59',bh-68,15,'#5b3a24');
   ST.hud.fermer={x:VW/2-70,y:by+bh-54,w:140,h:42};pilule(ST.hud.fermer,'Fermer','#f2785c','#fff',17);
 }
 export function tapApropos(x,y){
