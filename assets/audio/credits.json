@@ -1,0 +1,26 @@
+[
+  {
+    "titre": "Interface Sounds (effets de jeu : clics, ramassage, rangement, victoire, défaite…)",
+    "auteur": "Kenney (kenney.nl)",
+    "licence": "CC0 1.0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "modifications": "Conversion en MP3 (mono)",
+    "fichiers": ["click", "back", "refuse", "pick-basket", "pick-tray", "basket-done", "win-a", "win-b", "lose", "timeout", "tick", "start-a", "start-b"]
+  },
+  {
+    "titre": "Zombies Sound Pack (grognements du thème Zombies)",
+    "auteur": "artisticdude (OpenGameArt)",
+    "licence": "CC0 1.0",
+    "url": "https://opengameart.org/content/zombies-sound-pack",
+    "modifications": "Sélection de 5 sons, passage en mono, fondu de sortie, conversion en MP3",
+    "fichiers": ["zombie-1", "zombie-2", "zombie-3", "zombie-4", "zombie-5"]
+  },
+  {
+    "titre": "Funky Disco Beats to Boogie/Woogie to (musique du thème Disco)",
+    "auteur": "Fupi (OpenGameArt)",
+    "licence": "CC0 1.0",
+    "url": "https://opengameart.org/content/funky-disco-beats-to-boogiewoogie-to",
+    "modifications": "Conversion en MP3 (compression)",
+    "fichiers": ["disco-loop"]
+  }
+]
