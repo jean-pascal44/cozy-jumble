@@ -37,13 +37,24 @@ export function play(nom,delai=0,vol=1){
 
 // ----- musique d'ambiance : un morceau par décor (assets/music/<décor>.mp3, crédits dans « À propos ») -----
 const morceaux={};let courant=null,courantCle=null;
+// écran d'accueil : 5 morceaux tirés au hasard (jamais deux fois de suite), enchaînés sans fin
+const ACCUEIL=5;let accueil=null,dernier=0;
+function morceauAccueil(){
+  if(!accueil){
+    accueil=Object.assign(new Audio(),{volume:.5,preload:'auto'});
+    accueil.addEventListener('ended',()=>{morceauAccueil();accueil.play().catch(()=>{})});
+  }
+  let n;do n=1+Math.random()*ACCUEIL|0;while(n===dernier);
+  dernier=n;accueil.src='assets/music/accueil-'+n+'.mp3';
+  return accueil;
+}
 // joue le morceau du décor `cle` (en boucle) ; `null` coupe la musique
 export function musique(cle){
   if(!cle||!ST.sound||document.hidden){if(courant&&!courant.paused)courant.pause();return}
   if(cle!==courantCle){
     if(courant)courant.pause();
     courantCle=cle;
-    courant=morceaux[cle]||(morceaux[cle]=Object.assign(new Audio('assets/music/'+cle+'.mp3'),{loop:true,volume:.5,preload:'auto'}));
+    courant=cle==='accueil'?morceauAccueil():morceaux[cle]||(morceaux[cle]=Object.assign(new Audio('assets/music/'+cle+'.mp3'),{loop:true,volume:.5,preload:'auto'}));
   }
   if(courant.paused)courant.play().catch(()=>{});
 }

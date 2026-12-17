@@ -34,7 +34,7 @@ function tic(now){
 export function frame(now){
   tic(now);
   decor(now);
-  musique(!ST.accueil&&ST.G.status==='play'?theme(ST.level).bg:null);
+  musique(ST.accueil?'accueil':ST.G.status==='play'?theme(ST.level).bg:null);
   if(ST.accueil){dessinerAccueil(now);requestAnimationFrame(frame);return}
   if(spooky()){mist(now,.75,6,.16,.74);
     if(ST.G.status==='play'&&now>ST.nextAmbient){if(ST.nextAmbient&&!document.hidden&&now-ST.lastGrowl>3000)grogner(.4);ST.nextAmbient=now+7000+Math.random()*7000}}

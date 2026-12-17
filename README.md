@@ -33,7 +33,7 @@ Les niveaux deviennent progressivement plus fournis (de 18 à 72 objets).
 
 ## Installer le jeu
 
-Cozy Jumble est une appli web : ouvrez-la dans le navigateur de votre téléphone ou de votre ordinateur, puis choisissez « Ajouter à l'écran d'accueil » (ou « Installer »). Après la première ouverture, le jeu fonctionne **sans connexion** (seule la musique d'ambiance, qui change à chaque décor, demande d'être connecté).
+Cozy Jumble est une appli web : ouvrez-la dans le navigateur de votre téléphone ou de votre ordinateur, puis choisissez « Ajouter à l'écran d'accueil » (ou « Installer »). Après la première ouverture, le jeu fonctionne **sans connexion** (seule la musique, d'accueil comme d'ambiance, demande d'être connecté).
 
 ## À venir : le mode « Carnage »
 

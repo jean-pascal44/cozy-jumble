@@ -198,6 +198,43 @@
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
+    "titre": "Musiques de l'écran d'accueil (tirage au hasard)",
+    "auteur": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "url": "https://incompetech.com/music/royalty-free/",
+    "modifications": "Extrait de 100 s maximum (début du morceau), fondu de sortie, mono, volume égalisé, MP3",
+    "pistes": [
+      {
+        "decor": "Accueil",
+        "titre": "Fuzzball Parade"
+      },
+      {
+        "decor": "Accueil",
+        "titre": "Glitter Blast"
+      },
+      {
+        "decor": "Accueil",
+        "titre": "Flying Kerfuffle"
+      },
+      {
+        "decor": "Accueil",
+        "titre": "Adventures in Adventureland"
+      },
+      {
+        "decor": "Accueil",
+        "titre": "Onion Capers"
+      }
+    ],
+    "fichiers": [
+      "../music/accueil-1",
+      "../music/accueil-2",
+      "../music/accueil-3",
+      "../music/accueil-4",
+      "../music/accueil-5"
+    ],
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "titre": "Funky Disco Beats to Boogie/Woogie to (musique du décor Disco)",
     "auteur": "Fupi (OpenGameArt)",
     "licence": "CC0 1.0",
