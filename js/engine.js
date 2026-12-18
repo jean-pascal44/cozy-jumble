@@ -77,9 +77,9 @@ export function undo(st){const h=st.history.pop();if(!h)return false;const o=JSO
 // mode minuteur : 3 s par objet + 10 s de repérage, arrondi aux 5 s supérieures
 export const duree=n=>Math.ceil((n*3+10)/5)*5;
 // Renvoie la liste des évènements à animer, ou null si le coup est impossible
-export function pick(st,i){
+export function pick(st,i,historique=true){
   if(st.status!=='play'||st.items[i].gone||st.items[i].vol||(!st.libre&&!isFree(st.items,i)))return null;
-  st.history.push(snap(st));
+  if(historique)st.history.push(snap(st));
   const it=st.items[i];it.gone=true;const ev=[];
   const b=st.baskets.findIndex((b,s)=>s!==st.bloque&&b&&b.type===it.type&&b.n<b.need);
   if(b>=0){st.baskets[b].n++;st.baskets[b].ids.push(it.id);ev.push({k:'basket',b,type:it.type})}
@@ -100,4 +100,28 @@ export function regler(st,ev){
     }
   }
   if(st.items.every(x=>x.gone)&&!st.tray.length)st.status='won';else if(st.tray.length>=st.cap)st.status='lost';
+}
+
+// ----- recherche d'une solution depuis un état quelconque (sert au mode « évènements » : voir events.js) -----
+const copie=st=>({...st,items:st.items.map(i=>({...i})),baskets:st.baskets.map(b=>b&&{...b,ids:[...b.ids]}),tray:[...st.tray],tids:[...st.tids],history:[]});
+// Renvoie la liste des objets à prendre, dans l'ordre, pour gagner depuis l'état actuel — ou null si on n'en trouve pas
+// (ou si la recherche dépasse `budget` états). Un objet qui va tout droit dans un panier est toujours pris sans hésiter ;
+// on ne cherche qu'entre les objets à mettre sur le plateau.
+export function trouverSolution(st,budget=4000,ms=80){
+  let essais=0;const limite=Date.now()+ms;const vus=new Set();
+  const cle=t=>t.items.map(i=>i.gone?1:0).join('')+'|'+t.next+'|'+t.baskets.map(b=>b?b.type+b.n:'-').join(',')+'|'+[...t.tray].sort().join(',');
+  function dfs(t,suite){
+    if(t.status==='won')return suite;
+    if(t.status!=='play'||++essais>budget||(essais%32===0&&Date.now()>limite))return null;
+    const k=cle(t);if(vus.has(k))return null;vus.add(k);
+    const libres=[];for(let i=0;i<t.items.length;i++)if(!t.items[i].gone&&isFree(t.items,i))libres.push(i);
+    const ouverts=t.baskets.filter(b=>b&&b.n<b.need).map(b=>b.type),proches=t.queue.slice(t.next,t.next+3);
+    const direct=libres.find(i=>ouverts.includes(t.items[i].type));
+    let candidats=direct!==undefined?[direct]:libres.sort((a,b)=>{
+      const r=i=>{const p=proches.indexOf(t.items[i].type);return p<0?9:p};return r(a)-r(b)});
+    if(direct===undefined){const types=new Set();candidats=candidats.filter(i=>{const ty=t.items[i].type;if(types.has(ty)&&proches.indexOf(ty)<0)return false;types.add(ty);return true})}
+    for(const i of candidats){const c=copie(t);if(!pick(c,i,false))continue;const r=dfs(c,[...suite,i]);if(r)return r}
+    return null;
+  }
+  return dfs(copie(st),[]);
 }

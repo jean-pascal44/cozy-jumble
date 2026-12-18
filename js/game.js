@@ -3,7 +3,9 @@ import {musique,play} from './audio.js';
 import {H,S,TRAY,W,calme} from './config.js';
 import {forcer,theme} from './data/themes.js';
 import {duree,isFree,newGame,pick,undo} from './engine.js';
-import {basketPos,box,button,draw,inside,mmss,slotPos,text,toScreen,zoom} from './render/common.js';
+import {basketPos,box,button,draw,inside,mmss,posItem,slotPos,text,toScreen,zoom} from './render/common.js';
+import * as EV from './evenements.js';
+import {dessinerAnnonce} from './ui/annonce.js';
 import {decor,preparer,sprite} from './render/decor.js';
 import {facettes} from './render/disco.js';
 import {grogner,mist,spooky} from './render/zombie.js';
@@ -14,7 +16,7 @@ import {dessinerConfirmation} from './ui/confirm.js';
 import {dessinerFin,tapFin} from './ui/fin.js';
 import {drawMenu} from './ui/menu.js';
 export const themeAuto=()=>{ST.choix=-1;forcer(-1)};
-export function restart(){ST.G=newGame(ST.level,(Math.random()*1e9)|0);ST.fin=null;if(ST.hud)layout();ST.undos=3;ST.flies=[];ST.angle=0;ST.endAt=0;ST.ombres={};preparer(theme(ST.level).types);ST.left=duree(ST.G.items.length);ST.started=false}
+export function restart(){ST.G=newGame(ST.level,(Math.random()*1e9)|0);ST.fin=null;if(ST.hud)layout();ST.undos=3;ST.flies=[];ST.angle=0;ST.endAt=0;ST.ombres={};preparer(theme(ST.level).types);ST.left=duree(ST.G.items.length);ST.started=false;EV.reinit();if(ST.events)EV.preparer()}
 export function layout(){
   const d=Math.min(devicePixelRatio||1,2);ST.VW=innerWidth;ST.VH=innerHeight;ST.dpr=d;cv.width=ST.VW*d;cv.height=ST.VH*d;cv.style.width=ST.VW+'px';cv.style.height=ST.VH+'px';X.setTransform(d,0,0,d,0,0);
   const cs=getComputedStyle(document.documentElement),st=parseFloat(cs.getPropertyValue('--st'))||0,sb=parseFloat(cs.getPropertyValue('--sb'))||0;
@@ -23,10 +25,13 @@ export function layout(){
   const py=top+bh+8,ph=ty-py-8,k=Math.min(cw/W,ph/H);
   ST.hud={cx,cw,st,sb,top,bh,slot,ty,bw:(cw-40)/3,...Object.fromEntries(['undo','redo','theme'].map((n,i)=>{const w=(cw-16-12)/3;return[n,{x:cx+8+i*(w+6),y:ty+slot+12,w,h:40}]})),snd:{x:cx+cw-48,y:st+8,w:38,h:36}};
   ST.view={k,x:(ST.VW-W*k)/2,y:py+(ph-H*k)/2};
+  EV.redim();
 }
 function tic(now){
   const dt=Math.min(.5,Math.max(0,(now-ST.prev)/1000));ST.prev=now;
-  if(ST.menu||ST.accueil||ST.confirmer||!ST.timed||!ST.started||ST.G.status!=='play'||document.hidden)return;
+  if(ST.menu||ST.accueil||ST.confirmer||!ST.started||ST.G.status!=='play'||document.hidden)return;
+  if(ST.ev){try{EV.avancer(dt,now)}catch(e){console.error('évènement interrompu :',e);EV.arreter();ST.ev=null}}   // le temps des évènements ne touche pas au chrono : il compte les secondes de jeu écoulées
+  if(!ST.timed)return;
   const avant=Math.ceil(ST.left);ST.left=Math.max(0,ST.left-dt);
   if(ST.left===0){ST.G.status='timeout';ST.endAt=now;play('timeout')}
   else if(Math.ceil(ST.left)!==avant&&ST.left<=10)play('tick');
@@ -34,17 +39,18 @@ function tic(now){
 export function frame(now){
   // Filet de sécurité : au démarrage d'une appli installée, la taille de la fenêtre peut changer sans évènement « resize » fiable.
   if(innerWidth!==ST.VW||innerHeight!==ST.VH||Math.min(devicePixelRatio||1,2)!==ST.dpr)layout();
-  tic(now);
+  ST.now=now;tic(now);
+  if(ST.ev&&ST.G.status!=='play'&&ST.ev.vu){EV.arreter();ST.ev.vu=null}   // fin de partie : les effets s'arrêtent
   decor(now);
   musique(ST.accueil?'accueil':theme(ST.level).bg);   // la musique continue pendant les fenêtres de fin
-  if(ST.accueil){dessinerAccueil(now);requestAnimationFrame(frame);return}
+  if(ST.accueil){dessinerAccueil(now);EV.dessiner(0,false);dessinerAnnonce(false);requestAnimationFrame(frame);return}
   if(spooky()){mist(now,.75,6,.16,.74);
     if(ST.G.status==='play'&&now>ST.nextAmbient){if(ST.nextAmbient&&!document.hidden&&now-ST.lastGrowl>3000)grogner(.4);ST.nextAmbient=now+7000+Math.random()*7000}}
   if(theme(ST.level).bg==='disco')facettes(now);
   const S0=S*ST.view.k;
   empiles().forEach(i=>{const it=ST.G.items[i];if(it.gone)return;const p=toScreen(it),free=isFree(ST.G.items,i);
     const w=ST.shake[i]&&now<ST.shake[i]?Math.sin(now/25)*4:0;
-    draw(sprite(it.type,free,S0*zoom(it.type)),p.x+w,p.y,S0*zoom(it.type)*1.3,it.a);});
+    draw(sprite(it.type,free,S0*zoom(it.type)),p.x+w,p.y,S0*zoom(it.type)*1.3,posItem(it).a);});
   if(spooky())mist(now,.17,3,.35,.7);
   box(ST.hud.cx+8,ST.hud.st+8,110,36,12,'#fff6e2','#a9713f');text('Niveau '+(ST.level+1),ST.hud.cx+63,ST.hud.st+27,16);
   const reste=ST.G.items.filter(i=>!i.gone).length,urgent=ST.timed&&ST.left<=10;
@@ -74,12 +80,15 @@ export function frame(now){
   if(ST.G.status!=='play'&&now>ST.endAt)dessinerFin();
   if(ST.menu)drawMenu();
   if(ST.confirmer)dessinerConfirmation();
+  const montrer=!ST.menu&&!ST.confirmer&&ST.G.status==='play'&&!document.hidden;
+  try{EV.dessiner(montrer?Math.min(.05,(now-(ST.fxPrev||now))/1000):0,montrer)}catch(e){console.error('calque graphique interrompu :',e);EV.arreter();ST.ev=null}
+  ST.fxPrev=now;dessinerAnnonce(montrer);
   requestAnimationFrame(frame);
 }
 export function hit(x,y){
   const lx=(x-ST.view.x)/ST.view.k,ly=(y-ST.view.y)/ST.view.k;
   const pile=empiles();for(let n=pile.length-1;n>=0;n--){const i=pile[n],it=ST.G.items[i];if(it.gone)continue;
-    const dx=lx-it.x,dy=ly-it.y,c=Math.cos(-it.a),s=Math.sin(-it.a),T=S*zoom(it.type);
+    const q=posItem(it),dx=lx-q.x,dy=ly-q.y,c=Math.cos(-q.a),s=Math.sin(-q.a),T=S*zoom(it.type);
     const u=Math.floor(((dx*c-dy*s)/T+.5)*200),v=Math.floor(((dx*s+dy*c)/T+.5)*200);
     if(u>=0&&v>=0&&u<200&&v<200&&MASK[it.type][(v*200+u)*4+3]>60)return i}
   return -1;
@@ -101,10 +110,11 @@ export function tap(x,y){
   if(ST.G.status!=='play'){if(now>ST.endAt&&tapFin(x,y)){if(ST.G.status==='won'){ST.level++;store.set('level',ST.level);themeAuto()}restart()}return}
   if(inside(ST.hud.snd,x,y)){ST.sound=1-ST.sound;store.set('sound',ST.sound);play('click');return}
   if(inside(ST.hud.theme,x,y)){if(ST.test){ST.menu=true;ST.hud.choix=null}else{ST.confirmer='accueil';ST.hud.oui=ST.hud.non=null}return}
-  if(inside(ST.hud.undo,x,y)){if(ST.undos>0&&undo(ST.G)){ST.undos--;ST.flies=[];play('back')}return}
+  if(inside(ST.hud.undo,x,y)){if(ST.undos>0&&undo(ST.G)){ST.undos--;ST.flies=[];EV.apresAnnulation();play('back')}return}
   if(inside(ST.hud.redo,x,y)){ST.confirmer='refaire';ST.hud.oui=ST.hud.non=null;return}
   const i=hit(x,y);if(i<0)return;
   const it=ST.G.items[i];
+  if(ST.ev){const q=toScreen(it);if(EV.enseveli(q.x,q.y)){ST.shake[i]=now+250;play('refuse');return}}   // objet sous un tas de neige
   const ev=pick(ST.G,i);
   if(!ev){ST.shake[i]=now+250;play('refuse');return}
   ST.started=true;

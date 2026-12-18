@@ -2,3 +2,4 @@
 :root{--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
 html,body{margin:0;overflow:hidden;background:#96cdc3;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas{display:block;position:fixed;left:0;top:0}
+#fx,#an{pointer-events:none}

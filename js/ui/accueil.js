@@ -18,14 +18,16 @@ export function dessinerAccueil(now){
   titre('Cozy',ty,taille,['#f2785c','#f4b03e','#5fbf8f','#5aa9e6'],now,0);
   titre('Jumble',ty+taille*1.02,taille,['#b07ad9','#f2785c','#f4b03e','#5fbf8f','#5aa9e6','#e8699a'],now,4);
   X.restore();
-  const w=Math.min(300,cw-48),x=ST.VW/2-w/2,y=Math.min(Math.max(ty+taille*2.2,ST.VH*.58),ST.VH-ST.hud.sb-190),demi=(w-10)/2;
+  const w=Math.min(300,cw-48),x=ST.VW/2-w/2,y=Math.min(Math.max(ty+taille*2.2,ST.VH*.58),ST.VH-ST.hud.sb-238),demi=(w-10)/2;
   ST.hud.sans={x,y,w:demi,h:48};ST.hud.avec={x:x+demi+10,y,w:demi,h:48};
   pilule(ST.hud.sans,(ST.timed?'':'✓ ')+'Détente',ST.timed?'#fff6e2':'#8fd3a4','#5b3a24',17);
   pilule(ST.hud.avec,(ST.timed?'✓ ':'')+'⏱ Chrono',ST.timed?'#ffc46b':'#fff6e2','#5b3a24',17);
-  const z=calme?1:1+.03*p,jw=w*z,jh=66*z;
-  ST.hud.jouer={x,y:y+60,w,h:66};
-  pilule({x:ST.VW/2-jw/2,y:y+60+33-jh/2,w:jw,h:jh},'▶  Jouer','#f2785c','#fff',27*z);
-  ST.hud.apropos={x:ST.VW/2-70,y:Math.min(ST.VH-ST.hud.sb-46,y+138),w:140,h:38};
+  ST.hud.evts={x,y:y+58,w,h:42};
+  pilule(ST.hud.evts,(ST.events?'✓ ':'')+'⚡ Événements',ST.events?'#9fd0ff':'#fff6e2','#5b3a24',16);
+  const z=calme?1:1+.03*p,jw=w*z,jh=66*z,yj=y+108;
+  ST.hud.jouer={x,y:yj,w,h:66};
+  pilule({x:ST.VW/2-jw/2,y:yj+33-jh/2,w:jw,h:jh},'▶  Jouer','#f2785c','#fff',27*z);
+  ST.hud.apropos={x:ST.VW/2-70,y:Math.min(ST.VH-ST.hud.sb-46,yj+78),w:140,h:38};
   pilule(ST.hud.apropos,'ⓘ  À propos','#fff6e2','#5b3a24',15);
   if(ST.apropos)dessinerApropos();
 }
@@ -34,5 +36,6 @@ export function tapAccueil(x,y){
   if(inside(ST.hud.apropos,x,y)){ST.apropos=true;play('click');return}
   const mode=inside(ST.hud.avec,x,y)?1:inside(ST.hud.sans,x,y)?0:null;
   if(mode!==null){if(mode!==ST.timed){ST.timed=mode;store.set('timer',ST.timed);restart()}play('click');return}
+  if(inside(ST.hud.evts,x,y)){ST.events=1-ST.events;store.set('events',ST.events);restart();play('click');return}
   if(inside(ST.hud.jouer,x,y)){ST.accueil=false;layout();play('start-a');play('start-b',.12)}
 }

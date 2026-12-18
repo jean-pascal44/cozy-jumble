@@ -13,7 +13,7 @@ ecrire('js/data/images.js',`// Fichier généré par tools/generer.mjs — ne pa
 
 const fichiers=['./','index.html','manifest.webmanifest','css/style.css',
   ...lister('js').filter(f=>!f.startsWith('js/archive/')),
-  ...lister('assets/img'),...lister('assets/audio'),...lister('assets/fonts'),...lister('assets').filter(f=>/^assets\/icon[^/]*\.(png|webp)$/.test(f))];
+  ...lister('assets/img'),...lister('assets/audio'),...lister('assets/fonts'),...lister('assets/vendor').filter(f=>f.endsWith('.js')),...lister('assets').filter(f=>/^assets\/icon[^/]*\.(png|webp)$/.test(f))];
 const h=crypto.createHash('sha1');
 for(const f of fichiers){if(f!=='./')h.update(f).update(fs.readFileSync(path.join(racine,f)))}
 const version=h.digest('hex').slice(0,10);
