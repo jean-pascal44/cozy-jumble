@@ -44,7 +44,7 @@ Un bouton **⚡ Événements**, sur l'écran d'accueil, s'ajoute à Détente ou 
 
 Un mélange ou une rafale ne rend jamais la partie impossible à gagner. Avec « réduire les animations » activé sur l'appareil, les éclairs deviennent une lueur douce.
 
-### 16 nouveaux thèmes (nouveau en 1.2)
+### 16 nouveaux thèmes
 
 Animaux fantastiques, Atelier créatif, Basket USA, Belvédère, Cachot, Calèche, Cyclisme, Dojo, Joyaux, Mines, Montagne escarpée, Paddock, Rome antique, Street art, Tropical et Voyage temporel rejoignent les décors du jeu.
 
