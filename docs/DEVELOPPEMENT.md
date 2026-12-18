@@ -4,7 +4,8 @@ Aucun outil de build : le jeu est servi tel quel (modules ES natifs).
 
 - Lancer en local : `python3 -m http.server 8000` puis http://localhost:8000/ (le service worker exige http/https).
 - Ouvrir `?test` à la fin de l'URL : le bouton du bas devient « Thème » et permet de choisir un thème pour la recette.
-- Après tout ajout/retrait d'image, de son ou de module : `node tools/generer.mjs` (régénère `js/data/images.js` et `precache.json`, ce qui invalide l'ancien cache du service worker).
+- **Après toute modification d'un fichier du jeu** (code, CSS, `index.html`, image, son, police) : `node tools/generer.mjs`. Il régénère `js/data/images.js`, `precache.json` et la ligne de version de `sw.js`. Le navigateur ne met à jour le service worker que si `sw.js` change : sans cette étape, les joueurs gardent l'ancienne version. Commiter les fichiers modifiés. Inutile pour le README, la feuille de route, les docs et les tests.
+- Contrôle avant commit : `git config core.hooksPath .githooks` (une fois par clone). Le hook `.githooks/pre-commit` lance `node tools/generer.mjs --verifier` sur le contenu validé et refuse le commit si les fichiers générés sont périmés.
 - Tests du moteur : `node --test`.
 
 ## Organisation
