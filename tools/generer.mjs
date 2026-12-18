@@ -13,5 +13,9 @@ const fichiers=['./','index.html','manifest.webmanifest','css/style.css',
   ...lister('assets/img'),...lister('assets/audio'),...lister('assets/fonts'),...lister('assets').filter(f=>/^assets\/icon[^/]*\.(png|webp)$/.test(f))];
 const h=crypto.createHash('sha1');
 for(const f of fichiers){if(f!=='./')h.update(f).update(fs.readFileSync(path.join(racine,f)))}
-fs.writeFileSync(path.join(racine,'precache.json'),JSON.stringify({version:h.digest('hex').slice(0,10),fichiers},null,1)+'\n');
+const version=h.digest('hex').slice(0,10);
+fs.writeFileSync(path.join(racine,'precache.json'),JSON.stringify({version,fichiers},null,1)+'\n');
+// Le navigateur ne met à jour un service worker que si les octets de sw.js changent : on y inscrit la version.
+const sw=path.join(racine,'sw.js'),src=fs.readFileSync(sw,'utf8'),ligne='// Version du cache : '+version+' (écrite par tools/generer.mjs, ne pas modifier)';
+fs.writeFileSync(sw,/^\/\/ Version du cache : .*$/m.test(src)?src.replace(/^\/\/ Version du cache : .*$/m,ligne):src.replace(/\n/,'\n'+ligne+'\n'));
 console.log(images.length+' images,',fichiers.length+' fichiers à mettre en cache');
