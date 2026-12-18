@@ -103,7 +103,9 @@ export function tap(x,y){
     return}
   if(ST.menu&&ST.hud.choix&&inside(ST.hud.home,x,y)){ST.menu=false;ST.confirmer='accueil';ST.hud.oui=ST.hud.non=null;return}
   if(ST.menu&&ST.hud.choix&&inside(ST.hud.spin,x,y)){ST.spin=1-ST.spin;store.set('spin',ST.spin);play('click');return}
-  if(ST.menu){const i=ST.hud.choix?ST.hud.choix.findIndex(r=>inside(r,x,y)):-1;
+  if(ST.menu&&ST.hud.choix&&inside(ST.hud.prev,x,y)){ST.menuPage=Math.max(0,(ST.menuPage||0)-1);play('click');return}
+  if(ST.menu&&ST.hud.choix&&inside(ST.hud.next,x,y)){ST.menuPage=(ST.menuPage||0)+1;play('click');return}
+  if(ST.menu){const r=ST.hud.choix?ST.hud.choix.find(r=>inside(r,x,y)):null,i=r?r.i:-1;
     ST.menu=false;
     if(i>=0){if(i-1!==ST.choix){ST.choix=i-1;forcer(ST.choix);restart()}play('click')}
     return}

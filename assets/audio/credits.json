@@ -161,6 +161,70 @@
       {
         "decor": "La couture",
         "titre": "Crinoline Dreams"
+      },
+      {
+        "decor": "Animaux fantastiques",
+        "titre": "Enchanted Valley"
+      },
+      {
+        "decor": "Atelier créatif",
+        "titre": "Carefree"
+      },
+      {
+        "decor": "Basket USA",
+        "titre": "Funkorama"
+      },
+      {
+        "decor": "Belvédère",
+        "titre": "Windswept"
+      },
+      {
+        "decor": "Cachot",
+        "titre": "Dark Hallway"
+      },
+      {
+        "decor": "Calèche",
+        "titre": "Dances and Dames"
+      },
+      {
+        "decor": "Cyclisme",
+        "titre": "Wallpaper"
+      },
+      {
+        "decor": "Dojo",
+        "titre": "Winner Winner"
+      },
+      {
+        "decor": "Joyaux",
+        "titre": "Gymnopedie No 1"
+      },
+      {
+        "decor": "Mines",
+        "titre": "Hall of the Mountain King"
+      },
+      {
+        "decor": "Montagne escarpée",
+        "titre": "Mountain Emperor"
+      },
+      {
+        "decor": "Paddock",
+        "titre": "Mechanolith (avec bruitages de circuit synthétisés)"
+      },
+      {
+        "decor": "Rome antique",
+        "titre": "Heroic Age"
+      },
+      {
+        "decor": "Street art",
+        "titre": "Funk Game Loop"
+      },
+      {
+        "decor": "Tropical",
+        "titre": "Island Meet and Greet"
+      },
+      {
+        "decor": "Voyage temporel",
+        "titre": "Exciting Trailer"
       }
     ],
     "fichiers": [
@@ -193,7 +257,23 @@
       "../music/grece",
       "../music/metal",
       "../music/flore",
-      "../music/couture"
+      "../music/couture",
+      "../music/fantastiques",
+      "../music/atelier",
+      "../music/basketusa",
+      "../music/belvedere",
+      "../music/cachot",
+      "../music/caleche",
+      "../music/cyclisme",
+      "../music/dojo",
+      "../music/joyaux",
+      "../music/mines",
+      "../music/escarpee",
+      "../music/paddock",
+      "../music/rome",
+      "../music/streetart",
+      "../music/tropical",
+      "../music/voyagetemporel"
     ],
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
