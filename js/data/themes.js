@@ -1,4 +1,5 @@
 // Thèmes du jeu : un décor (clé d'image `bg`) et ses 16 objets (clés d'images).
+// `musique` (facultatif) : morceau de assets/music/ à utiliser quand le thème n'a pas le sien (par défaut, celui de `bg`).
 // Le thème « Les Backrooms » est en attente (voir ROADMAP.md et js/archive/backrooms.js).
 const TYPES=['ours','chaussette','livre','ballon','voiture','casquette','basket','crayon','tasse','reveil','cube','robot','casque','gourde','dino','chausson'];
 const CUISINE=['casserole','poele','louche','fouet','pomme','banane','carotte','lait','confiture','assiette','bol','theiere','grillepain','manique','pain','fromage'];
@@ -32,6 +33,22 @@ const REVES=['lunedort','nuagereve','mouton','oreiller','champignon','lapin','at
 const ANIMAUX=['lion','elephant','girafe','zebre','singe','tigre','panda','koala','kangourou','hippo','rhino','renard','loup','toucan','hibou','tortue'];
 const MUSIQUE=['guitare','violon','tambour','trompette','saxo','piano','accordeon','flute','harpe','maracas','tambourin','xylophone','micro','note','metronome','cymbales'];
 const FRATERNITE=['poignee','coeurrouge','colombe','olivier','bracelet','anneaux','puzzle','miche','marmite','parapluiecouleurs','pousse','enveloppe','ronde','dons','pont','arbre'];
+const FANTASTIQUES=['anidragon','anilicorne','aniphenix','anigriffon','anipieuvre','anisirene','anicyclope','aniyeti','anihydre','animinotaure','anigolem','aniloup','anioeuf','anicorne','aniecaille','anigrimoire'];
+const ATELIER=['atepalette','atepinceaux','atetube','ateaquarelle','ateciseaux','atecolle','atepate','atecrayons','atepistolet','atepapiers','ateorigami','atefanions','atepompons','ateperles','atecraies','atechevalet'];
+const BASKETUSA=['basballon','basbaskets','basmaillot','basshort','baspanier','bastrophee','baschrono','bassifflet','basgourde','basserviette','basbandeau','basmanchons','basmegaphone','basdoigt','bastactique','baspompe'];
+const BELVEDERE=['belcire','belbouee','bellanterne','beljumelles','belancre','belmessage','belcoquillage','beletoile','belbateau','belfilet','belgilet','belbottes','belparapluie','belbarometre','belmouette','belflasque'];
+const CACHOT=['caccle','caccadenas','cacmenottes','cacboulet','cactorche','caclanterne','cactrousseau','cacseau','caccruche','cacecuelle','cacpain','caccalice','cacparchemin','cacencrier','cacsablier','cacheaume'];
+const CALECHE=['calcaleche','calroue','callanterne','calfouet','calharnais','calcollier','calrenes','calselle','calfer','calclochette','calhautdeforme','calcor','calmalle','calsacvoyage','calseau','calbrosse'];
+const CYCLISME=['cycvelojaune','cycvtt','cycvelorouge','cycpliant','cyccasque','cycmaillot','cyccuissard','cycchaussures','cycgourde','cycpompe','cycroue','cycchaine','cycgants','cyclunettes','cyccompteur','cycmultioutil'];
+const DOJO=['dojkimono','dojblanche','dojjaune','dojnoire','dojorange','dojverte','dojbleue','dojmarron','dojmedaille','dojargent','dojcoupe','dojplaque','dojgong','dojsifflet','dojchrono','dojsac'];
+const JOYAUX=['joydiamant','joyrubis','joyemeraude','joysaphir','joytopaze','joyturquoise','joyopale','joygrenat','joycouronne','joybague','joycollier','joyboucles','joycristaux','joygeode','joypepite','joyloupe'];
+const MINES=['minpioche','mincasque','minlampe','minpelle','minwagonnet','mincharbon','minfer','mincuivre','mindynamite','minmarteau','minseau','minbalance','mincage','minplan','minboussole','mingamelle'];
+const ESCARPEE=['escpiolet','esccrampons','esccasque','escharnais','esccorde','escmousquetons','escpitons','escmagnesie','escchaussons','escgants','esclunettes','escfrontale','escrechaud','escgourde','escboussole','escsac'];
+const PADDOCK=['padsportive','padformule','padrallye','padkart','padcasque','padgants','padvolant','padcombinaison','padpneu','padcliquet','padjerrican','padextincteur','padcoupe','paddamier','padchrono','padboulonneuse'];
+const ROME=['romchar','romgladiateur','romglaive','rombouclier','romaigle','rombourse','rompain','rombuste','romtrident','romcor','romtablette','romdes','romlouve','romaqueduc','rommosaique','romlion'];
+const STREETART=['strbombeverte','strbombeorange','strmasque','strpochoir','strrouleau','strpot','strpinceau','strmarqueur','strskate','strcasquette','strsweat','strsneakers','strradio','strjetable','strgants','strescabeau'];
+const TROPICAL=['troara','trotoucan','trogrenouille','trocameleon','troparesseux','trosinge','tropapillon','troescargot','troananas','trobananes','trococo','tropassion','trohibiscus','trodionee','tromonstera','trosacoche'];
+const VOYAGETEMPOREL=['vtysablier','vtymontre','vtyboussole','vtycleanglaise','vtycrane','vtyhache','vtyarmure','vtyrouleau','vtyappareil','vtygramophone','vtyrobot','vtycassette','vtylunettes','vtycristal','vtytelecommande','vtyfusee'];
 export const THEMES=[{nom:'Chambre',bg:'bg',types:TYPES,fin:'Chambre rangée !'},{nom:'Cuisine',bg:'cuisine',types:CUISINE,fin:'Cuisine rangée !'},{nom:'Zombies',bg:'super',types:ZOMBIES,fin:'Magasin sécurisé !'},{nom:'Arène',bg:'arene',types:ARENE,fin:'Victoire dans l’arène !'},
   {nom:'Années 90',bg:'retro',types:RETRO,fin:'Partie gagnée !'},
   {nom:'Pop art',bg:'popart',types:POPART,fin:'Atelier rangé !'},
@@ -51,7 +68,23 @@ export const THEMES=[{nom:'Chambre',bg:'bg',types:TYPES,fin:'Chambre rangée !'}
   {nom:'Metal rock',bg:'metal',types:METAL,fin:'Scène rangée !'},
   {nom:'La flore',bg:'flore',types:FLORE,fin:'Serre rangée !'},
   {nom:'La couture',bg:'couture',types:COUTURE,fin:'Atelier rangé !'},
-  {nom:'Disco',bg:'disco',types:DISCO,fin:'Piste dégagée !'}];
+  {nom:'Disco',bg:'disco',types:DISCO,fin:'Piste dégagée !'},
+  {nom:'Animaux fantastiques',bg:'fantastiques',musique:'reves',types:FANTASTIQUES,fin:'Bestiaire rangé !'},
+  {nom:'Atelier créatif',bg:'atelier',musique:'couture',types:ATELIER,fin:'Atelier rangé !'},
+  {nom:'Basket USA',bg:'basketusa',musique:'arene',types:BASKETUSA,fin:'Vestiaire rangé !'},
+  {nom:'Belvédère',bg:'belvedere',musique:'plage',types:BELVEDERE,fin:'Belvédère rangé !'},
+  {nom:'Cachot',bg:'cachot',musique:'taverne',types:CACHOT,fin:'Cachot rangé !'},
+  {nom:'Calèche',bg:'caleche',musique:'saloon',types:CALECHE,fin:'Remise rangée !'},
+  {nom:'Cyclisme',bg:'cyclisme',musique:'savane',types:CYCLISME,fin:'Garage rangé !'},
+  {nom:'Dojo',bg:'dojo',musique:'japon',types:DOJO,fin:'Dojo rangé !'},
+  {nom:'Joyaux',bg:'joyaux',musique:'indes',types:JOYAUX,fin:'Écrin rangé !'},
+  {nom:'Mines',bg:'mines',musique:'bricolage',types:MINES,fin:'Mine rangée !'},
+  {nom:'Montagne escarpée',bg:'escarpee',musique:'montagne',types:ESCARPEE,fin:'Cordée rangée !'},
+  {nom:'Paddock',bg:'paddock',musique:'retro',types:PADDOCK,fin:'Paddock rangé !'},
+  {nom:'Rome antique',bg:'rome',musique:'grece',types:ROME,fin:'Forum rangé !'},
+  {nom:'Street art',bg:'streetart',musique:'popart',types:STREETART,fin:'Mur rangé !'},
+  {nom:'Tropical',bg:'tropical',musique:'thailande',types:TROPICAL,fin:'Jungle rangée !'},
+  {nom:'Voyage temporel',bg:'voyagetemporel',musique:'sciences',types:VOYAGETEMPOREL,fin:'Retour au présent !'}];
 // force = -1 : les thèmes alternent avec les niveaux ; sinon, thème choisi par le joueur
 
 // force = -1 : les thèmes alternent avec les niveaux ; sinon, thème choisi par le joueur

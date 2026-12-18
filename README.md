@@ -12,7 +12,7 @@
 
 ## Le jeu
 
-Dans chaque pièce, c'est le fouillis : des objets sont empilés, éparpillés, posés les uns sur les autres. À vous de tout ranger, sans stress, dans une ambiance cosy… Chambre, cuisine, plage, salon, espace, taverne gauloise, studio disco ou magasin envahi de zombies rigolos : une trentaine de décors illustrés se succèdent, niveau après niveau.
+Dans chaque pièce, c'est le fouillis : des objets sont empilés, éparpillés, posés les uns sur les autres. À vous de tout ranger, sans stress, dans une ambiance cosy… Chambre, cuisine, plage, salon, espace, taverne gauloise, studio disco ou magasin envahi de zombies rigolos : une quarantaine de décors illustrés se succèdent, niveau après niveau.
 
 > **Pourquoi 13 ans ?** Le décor « Zombies » (un magasin envahi de zombies rigolos) a une ambiance sonore et visuelle un peu inquiétante pour les plus jeunes.
 
@@ -43,6 +43,10 @@ Un bouton **⚡ Événements**, sur l'écran d'accueil, s'ajoute à Détente ou 
 - **Neige** : des tas de neige recouvrent des objets et les rendent intouchables ; après quelques secondes, **déblayez-les du doigt**.
 
 Un mélange ou une rafale ne rend jamais la partie impossible à gagner. Avec « réduire les animations » activé sur l'appareil, les éclairs deviennent une lueur douce.
+
+### 16 nouveaux thèmes (nouveau en 1.2)
+
+Animaux fantastiques, Atelier créatif, Basket USA, Belvédère, Cachot, Calèche, Cyclisme, Dojo, Joyaux, Mines, Montagne escarpée, Paddock, Rome antique, Street art, Tropical et Voyage temporel rejoignent les décors du jeu.
 
 ## Jouer
 
