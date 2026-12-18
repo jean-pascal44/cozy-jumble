@@ -31,6 +31,10 @@ Dans chaque pièce, c'est le fouillis : des objets sont empilés, éparpillés, 
 
 Les niveaux deviennent progressivement plus fournis (de 18 à 72 objets).
 
+## Jouer
+
+**[Jouer à Cozy Jumble](https://jean-pascal44.github.io/cozy-jumble/)**
+
 ## Installer le jeu
 
 Cozy Jumble est une appli web : ouvrez-la dans le navigateur de votre téléphone ou de votre ordinateur, puis choisissez « Ajouter à l'écran d'accueil » (ou « Installer »). Après la première ouverture, le jeu fonctionne **sans connexion** (seule la musique, d'accueil comme d'ambiance, demande d'être connecté).

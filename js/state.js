@@ -9,7 +9,7 @@ export const ST={
   menu:false,choix:-1,confirmer:null,                    // menu des thèmes (mode test), confirmation
   timed:store.get('timer',0),left:0,started:false,prev:0,// mode chrono
   level:store.get('level',0),sound:store.get('sound',1),
-  G:null,undos:3,VW:0,VH:0,view:null,hud:null,flies:[],shake:{},endAt:0,
+  G:null,undos:3,VW:0,VH:0,dpr:1,view:null,hud:null,flies:[],shake:{},endAt:0,
   spin:store.get('spin',0),angle:0,avantSpin:0,fonds:{},ombres:{},vitrine:{t:0,objets:[]},
   lastGrowl:0,nextAmbient:0,fog:null,fin:null
 };
