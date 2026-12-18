@@ -1,5 +1,5 @@
 // Service worker : met tout le jeu en cache (precache.json, généré par tools/generer.mjs) pour jouer hors-ligne.
-// Version du cache : 4b3fe2c284 (écrite par tools/generer.mjs, ne pas modifier)
+// Version du cache : 4d67b93725 (écrite par tools/generer.mjs, ne pas modifier)
 // Une nouvelle version du jeu = un nouveau precache.json = un nouveau cache ; les anciens sont supprimés.
 const PREFIXE='cozy-';
 let cache=null;

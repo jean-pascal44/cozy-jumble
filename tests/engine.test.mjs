@@ -48,7 +48,7 @@ test('chaque thème a sa musique, et chaque musique est créditée dans credits.
   const credits = JSON.parse(fs.readFileSync(new URL('../assets/audio/credits.json', import.meta.url), 'utf8'));
   const cites = credits.flatMap(c => c.fichiers);
   for (const t of THEMES) {
-    const m = t.musique || t.bg;
+    const m = t.bg;
     assert.ok(fs.existsSync(new URL(`../assets/music/${m}.mp3`, import.meta.url)), `musique absente : ${t.nom}`);
     assert.ok(cites.includes(`../music/${m}`), `musique non créditée : ${t.nom}`);
   }

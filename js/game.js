@@ -42,7 +42,7 @@ export function frame(now){
   ST.now=now;tic(now);
   if(ST.ev&&ST.G.status!=='play'&&ST.ev.vu){EV.arreter();ST.ev.vu=null}   // fin de partie : les effets s'arrêtent
   decor(now);
-  musique(ST.accueil?'accueil':(t=>t.musique||t.bg)(theme(ST.level)));   // la musique continue pendant les fenêtres de fin
+  musique(ST.accueil?'accueil':theme(ST.level).bg);   // la musique continue pendant les fenêtres de fin
   if(ST.accueil){dessinerAccueil(now);EV.dessiner(0,false);dessinerAnnonce(false);requestAnimationFrame(frame);return}
   if(spooky()){mist(now,.75,6,.16,.74);
     if(ST.G.status==='play'&&now>ST.nextAmbient){if(ST.nextAmbient&&!document.hidden&&now-ST.lastGrowl>3000)grogner(.4);ST.nextAmbient=now+7000+Math.random()*7000}}

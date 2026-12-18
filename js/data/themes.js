@@ -1,5 +1,4 @@
 // Thèmes du jeu : un décor (clé d'image `bg`) et ses 16 objets (clés d'images).
-// `musique` (facultatif) : morceau de assets/music/ à utiliser quand le thème n'a pas le sien (par défaut, celui de `bg`).
 // Le thème « Les Backrooms » est en attente (voir ROADMAP.md et js/archive/backrooms.js).
 const TYPES=['ours','chaussette','livre','ballon','voiture','casquette','basket','crayon','tasse','reveil','cube','robot','casque','gourde','dino','chausson'];
 const CUISINE=['casserole','poele','louche','fouet','pomme','banane','carotte','lait','confiture','assiette','bol','theiere','grillepain','manique','pain','fromage'];
@@ -69,22 +68,22 @@ export const THEMES=[{nom:'Chambre',bg:'bg',types:TYPES,fin:'Chambre rangée !'}
   {nom:'La flore',bg:'flore',types:FLORE,fin:'Serre rangée !'},
   {nom:'La couture',bg:'couture',types:COUTURE,fin:'Atelier rangé !'},
   {nom:'Disco',bg:'disco',types:DISCO,fin:'Piste dégagée !'},
-  {nom:'Animaux fantastiques',bg:'fantastiques',musique:'reves',types:FANTASTIQUES,fin:'Bestiaire rangé !'},
-  {nom:'Atelier créatif',bg:'atelier',musique:'couture',types:ATELIER,fin:'Atelier rangé !'},
-  {nom:'Basket USA',bg:'basketusa',musique:'arene',types:BASKETUSA,fin:'Vestiaire rangé !'},
-  {nom:'Belvédère',bg:'belvedere',musique:'plage',types:BELVEDERE,fin:'Belvédère rangé !'},
-  {nom:'Cachot',bg:'cachot',musique:'taverne',types:CACHOT,fin:'Cachot rangé !'},
-  {nom:'Calèche',bg:'caleche',musique:'saloon',types:CALECHE,fin:'Remise rangée !'},
-  {nom:'Cyclisme',bg:'cyclisme',musique:'savane',types:CYCLISME,fin:'Garage rangé !'},
-  {nom:'Dojo',bg:'dojo',musique:'japon',types:DOJO,fin:'Dojo rangé !'},
-  {nom:'Joyaux',bg:'joyaux',musique:'indes',types:JOYAUX,fin:'Écrin rangé !'},
-  {nom:'Mines',bg:'mines',musique:'bricolage',types:MINES,fin:'Mine rangée !'},
-  {nom:'Montagne escarpée',bg:'escarpee',musique:'montagne',types:ESCARPEE,fin:'Cordée rangée !'},
-  {nom:'Paddock',bg:'paddock',musique:'retro',types:PADDOCK,fin:'Paddock rangé !'},
-  {nom:'Rome antique',bg:'rome',musique:'grece',types:ROME,fin:'Forum rangé !'},
-  {nom:'Street art',bg:'streetart',musique:'popart',types:STREETART,fin:'Mur rangé !'},
-  {nom:'Tropical',bg:'tropical',musique:'thailande',types:TROPICAL,fin:'Jungle rangée !'},
-  {nom:'Voyage temporel',bg:'voyagetemporel',musique:'sciences',types:VOYAGETEMPOREL,fin:'Retour au présent !'}];
+  {nom:'Animaux fantastiques',bg:'fantastiques',types:FANTASTIQUES,fin:'Bestiaire rangé !'},
+  {nom:'Atelier créatif',bg:'atelier',types:ATELIER,fin:'Atelier rangé !'},
+  {nom:'Basket USA',bg:'basketusa',types:BASKETUSA,fin:'Vestiaire rangé !'},
+  {nom:'Belvédère',bg:'belvedere',types:BELVEDERE,fin:'Belvédère rangé !'},
+  {nom:'Cachot',bg:'cachot',types:CACHOT,fin:'Cachot rangé !'},
+  {nom:'Calèche',bg:'caleche',types:CALECHE,fin:'Remise rangée !'},
+  {nom:'Cyclisme',bg:'cyclisme',types:CYCLISME,fin:'Garage rangé !'},
+  {nom:'Dojo',bg:'dojo',types:DOJO,fin:'Dojo rangé !'},
+  {nom:'Joyaux',bg:'joyaux',types:JOYAUX,fin:'Écrin rangé !'},
+  {nom:'Mines',bg:'mines',types:MINES,fin:'Mine rangée !'},
+  {nom:'Montagne escarpée',bg:'escarpee',types:ESCARPEE,fin:'Cordée rangée !'},
+  {nom:'Paddock',bg:'paddock',types:PADDOCK,fin:'Paddock rangé !'},
+  {nom:'Rome antique',bg:'rome',types:ROME,fin:'Forum rangé !'},
+  {nom:'Street art',bg:'streetart',types:STREETART,fin:'Mur rangé !'},
+  {nom:'Tropical',bg:'tropical',types:TROPICAL,fin:'Jungle rangée !'},
+  {nom:'Voyage temporel',bg:'voyagetemporel',types:VOYAGETEMPOREL,fin:'Retour au présent !'}];
 // force = -1 : les thèmes alternent avec les niveaux ; sinon, thème choisi par le joueur
 
 // force = -1 : les thèmes alternent avec les niveaux ; sinon, thème choisi par le joueur
