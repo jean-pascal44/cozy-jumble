@@ -1,5 +1,6 @@
 // Primitives de dessin communes (canvas 2D) et zones cliquables.
 import {FONTE,TRAY,calme} from '../config.js';
+import {secousse} from '../events.js';
 import {IMG,ST,X} from '../state.js';
 export const load=(k,src)=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r()};i.onerror=()=>{console.error('image manquante :',src);r()};i.src=src});
 export const toile=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return c};
@@ -13,7 +14,15 @@ export const inside=(r,x,y)=>r&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;
 export const zoom=t=>['zcaissiere','zgarcon','zpapy','zjoggeuse','zchef','zchien','cowgirl','barman','catcheur','mecano','ninja','pirate','savante','yeti','chevalier','astronaute','grenouille','dragon','magicien','pilote'].includes(t)?1.18:1;
 export const basketPos=b=>({x:ST.hud.cx+10+b*(ST.hud.bw+10)+ST.hud.bw/2,y:ST.hud.top+ST.hud.bh/2-8});
 export const slotPos=s=>({x:ST.hud.cx+(ST.hud.cw-TRAY*ST.hud.slot)/2+s*ST.hud.slot+ST.hud.slot/2,y:ST.hud.ty+ST.hud.slot/2});
-export const toScreen=it=>({x:ST.view.x+it.x*ST.view.k,y:ST.view.y+it.y*ST.view.k});
+// position d'un objet dans la pièce, avec le glissement en cours (mélange, rafale : it.mv) et le tremblement de terre
+export function posItem(it){
+  let x=it.x,y=it.y,a=it.a;
+  if(it.mv){const u=Math.max(0,(ST.now-it.mv.t0)/it.mv.d);
+    if(u>=1)it.mv=null;else{const r=(1-u)**3;x+=it.mv.dx*r;y+=it.mv.dy*r-Math.sin(u*Math.PI)*16;a+=it.mv.da*r}}
+  if(ST.seisme){const s=secousse(it,ST.now,ST.seisme);x+=s.x;y+=s.y}
+  return{x,y,a};
+}
+export const toScreen=it=>{const p=posItem(it);return{x:ST.view.x+p.x*ST.view.k,y:ST.view.y+p.y*ST.view.k}};
 export function titre(mot,y,taille,teintes,now,dec){
   X.font=FONTE(taille);X.textAlign='center';X.textBaseline='middle';X.lineJoin='round';
   const larg=[...mot].map(c=>X.measureText(c).width),esp=taille*.02;

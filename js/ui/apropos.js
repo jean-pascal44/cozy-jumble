@@ -36,6 +36,7 @@ function mettreEnPage(w){
     for(const t of c.pistes||[])ajouter(t.decor+' : « '+t.titre+' »',12,'#5b3a24',1);
   }
   ajouter('Police Fredoka (SIL Open Font License 1.1)',13,'#5b3a24',16);
+  ajouter('Effets du mode Événements : PixiJS 8 (licence MIT, pixijs.com)',13,'#5b3a24',8);
   ajouter('Version '+VERSION+' · '+DATE,13,'#8a6a52',12);
   hauteurContenu=y;largeurMiseEnPage=w;
 }

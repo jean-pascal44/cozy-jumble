@@ -31,6 +31,19 @@ Dans chaque pièce, c'est le fouillis : des objets sont empilés, éparpillés, 
 
 Les niveaux deviennent progressivement plus fournis (de 18 à 72 objets).
 
+### Le mode « Événements » (nouveau en 1.1)
+
+Un bouton **⚡ Événements**, sur l'écran d'accueil, s'ajoute à Détente ou à Chrono. Pendant la partie, un à trois événements surviennent au hasard (un seul pendant les cinq premiers niveaux), annoncés quelques instants avant. Le chrono n'est jamais modifié : ils compliquent seulement le geste.
+
+- **Mélange** : les objets restants changent de place.
+- **Tremblement de terre** : tout vibre, les objets sont plus difficiles à toucher.
+- **Orage** : la nuit tombe, la pluie fouette, et seuls les éclairs éclairent la pièce un instant.
+- **Rafales de vent** : certains objets sont poussés à gauche ou à droite.
+- **Pluie** : des mares se forment sur les objets. **Balayez-les du doigt.**
+- **Neige** : des tas de neige recouvrent des objets et les rendent intouchables ; après quelques secondes, **déblayez-les du doigt**.
+
+Un mélange ou une rafale ne rend jamais la partie impossible à gagner. Avec « réduire les animations » activé sur l'appareil, les éclairs deviennent une lueur douce.
+
 ## Jouer
 
 **[Jouer à Cozy Jumble](https://jean-pascal44.github.io/cozy-jumble/)**
@@ -45,6 +58,6 @@ Une version ultérieure ajoutera un mode **Carnage**, beaucoup plus sombre et sa
 
 ## Crédits
 
-Un jeu conçu par **hypo59**. Les visuels ont été générés par une IA (Gemini). Les sons et les musiques sont libres de droits ; leurs auteurs sont cités dans la fenêtre « À propos » du jeu.
+Un jeu conçu par **hypo59**. Les visuels ont été générés par une IA (Gemini). Les sons et les musiques sont libres de droits ; leurs auteurs sont cités dans la fenêtre « À propos » du jeu. Les effets du mode Événements utilisent [PixiJS](https://pixijs.com/) (licence MIT, copie dans `assets/vendor/`).
 
 Le code du jeu est libre : vous pouvez le copier, le forker et le modifier tel quel, sans aucune obligation (voir [LICENSE](LICENSE)). Si l'envie vous prend de citer hypo59, ce sera avec plaisir, mais ce n'est jamais exigé.

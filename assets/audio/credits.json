@@ -243,5 +243,70 @@
     "fichiers": [
       "../music/disco"
     ]
+  },
+  {
+    "titre": "AMB Rain Loop 1 (pluie, mode Événements)",
+    "auteur": "kresiek-the-furry (OpenGameArt)",
+    "licence": "CC0 1.0",
+    "url": "https://opengameart.org/content/amb-rain-loop-1",
+    "modifications": "Extrait de 25 s, boucle refaite sans coupure, mono, volume égalisé, MP3",
+    "fichiers": [
+      "ev-pluie"
+    ]
+  },
+  {
+    "titre": "Rain + Long Thunder (tonnerres, mode Événements)",
+    "auteur": "wuxiascrub (OpenGameArt)",
+    "licence": "CC0 1.0",
+    "url": "https://opengameart.org/content/rain-long-thunder",
+    "modifications": "Deux extraits du coup de tonnerre, l'un ralenti et adouci, fondus, mono, MP3",
+    "fichiers": [
+      "ev-tonnerre-2",
+      "ev-tonnerre-3"
+    ]
+  },
+  {
+    "titre": "wind whoosh loop (vent, mode Événements)",
+    "auteur": "sketchman3 (OpenGameArt)",
+    "licence": "CC0 1.0",
+    "url": "https://opengameart.org/content/wind-whoosh-loop",
+    "modifications": "Boucle refaite sans coupure, adoucie, mono, volume égalisé, MP3",
+    "fichiers": [
+      "ev-vent"
+    ]
+  },
+  {
+    "titre": "100 CC0 SFX #2 (tonnerre, éboulis du tremblement de terre)",
+    "auteur": "rubberduck (OpenGameArt)",
+    "licence": "CC0 1.0",
+    "url": "https://opengameart.org/content/100-cc0-sfx-2",
+    "modifications": "Sélection de 3 sons, mono, volume égalisé, MP3",
+    "fichiers": [
+      "ev-tonnerre-1",
+      "ev-pierre-1",
+      "ev-pierre-2"
+    ]
+  },
+  {
+    "titre": "Swishes Sound Pack (mélange, balayage)",
+    "auteur": "qubodup (OpenGameArt)",
+    "licence": "CC0 1.0",
+    "url": "https://opengameart.org/content/swishes-sound-pack",
+    "modifications": "Sélection de 3 sons, mono, volume égalisé, MP3",
+    "fichiers": [
+      "ev-melange",
+      "ev-balai-1",
+      "ev-balai-2"
+    ]
+  },
+  {
+    "titre": "Grondement du tremblement de terre",
+    "auteur": "hypo59 (créé pour le jeu)",
+    "licence": "Libre (comme le code du jeu)",
+    "url": "https://jean-pascal44.github.io/cozy-jumble/",
+    "modifications": "Bruit brun filtré, synthétisé avec ffmpeg",
+    "fichiers": [
+      "ev-seisme"
+    ]
   }
 ]
