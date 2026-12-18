@@ -16,7 +16,7 @@ import {drawMenu} from './ui/menu.js';
 export const themeAuto=()=>{ST.choix=-1;forcer(-1)};
 export function restart(){ST.G=newGame(ST.level,(Math.random()*1e9)|0);ST.fin=null;if(ST.hud)layout();ST.undos=3;ST.flies=[];ST.angle=0;ST.endAt=0;ST.ombres={};preparer(theme(ST.level).types);ST.left=duree(ST.G.items.length);ST.started=false}
 export function layout(){
-  const d=Math.min(devicePixelRatio||1,2);ST.VW=innerWidth;ST.VH=innerHeight;cv.width=ST.VW*d;cv.height=ST.VH*d;cv.style.width=ST.VW+'px';cv.style.height=ST.VH+'px';X.setTransform(d,0,0,d,0,0);
+  const d=Math.min(devicePixelRatio||1,2);ST.VW=innerWidth;ST.VH=innerHeight;ST.dpr=d;cv.width=ST.VW*d;cv.height=ST.VH*d;cv.style.width=ST.VW+'px';cv.style.height=ST.VH+'px';X.setTransform(d,0,0,d,0,0);
   const cs=getComputedStyle(document.documentElement),st=parseFloat(cs.getPropertyValue('--st'))||0,sb=parseFloat(cs.getPropertyValue('--sb'))||0;
   const cw=Math.min(ST.VW,520),cx=(ST.VW-cw)/2;
   const top=st+52,bh=92,slot=Math.min(52,(cw-20)/TRAY),ty=ST.VH-sb-slot-64;
@@ -32,6 +32,8 @@ function tic(now){
   else if(Math.ceil(ST.left)!==avant&&ST.left<=10)play('tick');
 }
 export function frame(now){
+  // Filet de sécurité : au démarrage d'une appli installée, la taille de la fenêtre peut changer sans évènement « resize » fiable.
+  if(innerWidth!==ST.VW||innerHeight!==ST.VH||Math.min(devicePixelRatio||1,2)!==ST.dpr)layout();
   tic(now);
   decor(now);
   musique(ST.accueil?'accueil':theme(ST.level).bg);   // la musique continue pendant les fenêtres de fin
