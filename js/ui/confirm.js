@@ -12,7 +12,7 @@ export function teinte(nom){
 }
 export function dessinerConfirmation(){
   const nom=theme(ST.level).bg,img=IMG[nom],h=teinte(nom),fonce=`hsl(${h},45%,24%)`,vif=`hsl(${h},55%,40%)`,[titreC,texteC,boutonC]={refaire:['Recommencer le niveau ?','La partie en cours sera perdue.','Recommencer'],
-    accueil:['Retourner à l’ST.accueil ?','La partie en cours sera perdue.','Accueil']}[ST.confirmer];
+    accueil:['Retourner à l’accueil ?','La partie en cours sera perdue.','Accueil']}[ST.confirmer];
   X.fillStyle=`hsla(${h},40%,10%,.66)`;X.fillRect(0,0,ST.VW,ST.VH);
   const w=Math.min(320,ST.VW-32),ht=292,x=ST.VW/2-w/2,y=ST.VH/2-ht/2,band=112;
   X.save();X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=24;X.shadowOffsetY=8;box(x,y,w,ht,24,`hsl(${h},60%,95%)`);X.restore();
